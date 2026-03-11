@@ -1,0 +1,26 @@
+{
+  "steps": [
+    {
+      "id": "requirements-analysis",
+      "order": 1,
+      "name": "Requirements Analysis",
+      "skill_name": "requirements-analysis",
+      "description": "Analyze input/output schemas to generate a comprehensive requirements.md for the stream joiner",
+      "input_from": null,
+      "default_outputs": {
+        "requirements_file": "./generated/.agent/requirements.md"
+      }
+    },
+    {
+      "id": "testcase-generation",
+      "order": 2,
+      "name": "Test Case Generation",
+      "skill_name": "joiner-testcase-generator",
+      "description": "Generate comprehensive test cases from the requirements document",
+      "input_from": "requirements-analysis",
+      "default_outputs": {
+        "testcase_file": "./generated/.agent/{service-name}-testcase.md"
+      }
+    }
+  ]
+}

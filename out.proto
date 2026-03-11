@@ -1,0 +1,98 @@
+syntax = "proto3";
+
+package out;
+
+import "google/protobuf/timestamp.proto";
+import "google/type/date.proto";
+
+option go_package = "./out";
+
+enum Pims {
+  PIMS_UNSPECIFIED = 0;
+  PIMS_NEO = 1;
+  PIMS_EZYVET = 2;
+  PIMS_CORNERSTONE = 3;
+}
+
+enum Status {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_ACTIVE = 1;
+  STATUS_INACTIVE = 2;
+}
+
+enum AddressType {
+  ADDRESS_TYPE_UNSPECIFIED = 0;
+  ADDRESS_TYPE_PHYSICAL = 1;
+  ADDRESS_TYPE_POSTAL = 2;
+}
+
+enum ContactMethodType {
+  CONTACT_METHOD_TYPE_UNSPECIFIED = 0;
+  CONTACT_METHOD_TYPE_PHONE = 1;
+  CONTACT_METHOD_TYPE_EMAIL = 2;
+}
+
+enum PhoneType {
+  PHONE_TYPE_UNSPECIFIED = 0;
+  PHONE_TYPE_MOBILE = 1;
+  PHONE_TYPE_LANDLINE = 2;
+  PHONE_TYPE_FAX = 3;
+}
+
+message AnimalOwner {
+  Source source = 1;
+  string id = 2;
+  int64 legacy_id = 3;
+  Status status = 4;
+
+  string first_name = 5;
+  string last_name = 6;
+  string title = 7;
+
+  google.type.Date date_of_birth = 8;
+
+  repeated Address addresses = 9;
+  repeated ContactMethod contact_method = 10;
+
+  string primary_hospital_id = 11;
+  string notes = 12;
+
+  google.protobuf.Timestamp created_at = 13;
+  google.protobuf.Timestamp modified_at = 14;
+
+  string code = 15;
+}
+
+message Source {
+  Pims pims = 1;
+  string organization_id = 2;
+  string sap_id = 3;
+}
+
+message Address {
+  AddressType type = 1;
+  Status status = 2;
+
+  string line_1 = 3;
+  string line_2 = 4;
+  string line_3 = 5;
+
+  string city = 6;
+  string state_province = 7;
+  string postal_code = 8;
+  string country = 9;
+}
+
+message Subscription {
+  string name = 1;
+}
+
+message ContactMethod {
+  string name = 1;
+  Status status = 2;
+  ContactMethodType type = 3;
+  PhoneType phone_type = 4;
+  string content = 5;
+  bool preferred = 6;
+  repeated Subscription subscriptions = 7;
+}

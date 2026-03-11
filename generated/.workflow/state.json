@@ -1,0 +1,25 @@
+{
+  "workflow": "stream-joiner-generator",
+  "workflow_status": "completed",
+  "created_at": "2026-03-08T00:00:00Z",
+  "updated_at": "2026-03-08T00:02:00Z",
+  "current_step_id": "testcase-generation",
+  "steps": {
+    "requirements-analysis": {
+      "status": "finished",
+      "started_at": "2026-03-08T00:00:00Z",
+      "finished_at": "2026-03-08T00:01:00Z",
+      "outputs": {
+        "requirements_file": "./generated/.agent/requirements.md"
+      }
+    },
+    "testcase-generation": {
+      "status": "finished",
+      "started_at": "2026-03-08T00:01:00Z",
+      "finished_at": "2026-03-08T00:02:00Z",
+      "outputs": {
+        "testcase_file": "./generated/.agent/animal-owner-joiner-testcase.md"
+      }
+    }
+  }
+}
